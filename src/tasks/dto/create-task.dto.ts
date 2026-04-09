@@ -10,13 +10,38 @@
 // Import what you need from 'class-validator' and add the decorators below.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { ApiProperty } from "@nestjs/swagger";
+import { 
+  IsEnum,
+  IsNotEmpty, 
+  IsOptional, 
+  IsString, 
+  MaxLength, 
+  MinLength 
+} from "class-validator";
+
+export enum TaskStatus {
+  PENDING = 'pending',
+  IN_PROGRESS = 'in-progress',
+  DONE = 'done',
+}
+
 export class CreateTaskDto {
-  // TODO: add validator decorators
+  @ApiProperty({ type: String, example: 'Buy groceries' })
+  @IsString()
+  @IsNotEmpty()
+  @MinLength(3)
+  @MaxLength(100)
   title: string;
 
-  // TODO: add validator decorators
+  @ApiProperty({ type: String, required: false, example: 'This is a sample task description.' })
+  @IsString()
+  @IsOptional()
+  @MaxLength(300)
   description?: string;
 
-  // TODO: add validator decorators
-  status?: 'pending' | 'in-progress' | 'done';
+  @ApiProperty({ enum: TaskStatus, enumName: 'TaskStatus', example: TaskStatus.PENDING })
+  @IsOptional()
+  @IsEnum(TaskStatus)
+  status?: TaskStatus;
 }

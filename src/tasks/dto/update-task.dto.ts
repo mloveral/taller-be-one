@@ -6,8 +6,24 @@
 //   - Re-use the same validators but add @IsOptional() to each field
 // ─────────────────────────────────────────────────────────────────────────────
 
-// TODO: import validators from 'class-validator'
+import { ApiProperty } from "@nestjs/swagger";
+import { IsEnum, IsNotEmpty, IsOptional, IsString, MaxLength, MinLength } from "class-validator";
+import { TaskStatus } from "./create-task.dto";
 
 export class UpdateTaskDto {
-  // TODO: implement the DTO (copy fields from CreateTaskDto and make them optional)
+    @IsString()
+    @MinLength(3)
+    @MaxLength(100)
+    @IsOptional()
+    title?: string;
+
+    @IsString()
+    @IsOptional()
+    @MaxLength(300)
+    description?: string;
+  
+    @ApiProperty({ enum: TaskStatus, enumName: 'TaskStatus', example: "done" })
+    @IsOptional()
+    @IsEnum(TaskStatus)
+    status?: TaskStatus;
 }
