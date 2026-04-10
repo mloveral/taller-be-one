@@ -15,4 +15,36 @@
 //   3. Add a decorator to each property
 // ─────────────────────────────────────────────────────────────────────────────
 
-// TODO: your code here
+import { ApiProperty } from "@nestjs/swagger";
+import { IsEmail, IsEmpty, IsEnum, IsInt, IsNotEmpty, IsOptional, Max, MaxLength, Min, MinLength } from "class-validator";
+
+export enum UserRoleEnum {
+    STUDENT = 'student',
+    TEACHER = 'teacher',
+    ADMIN = 'admin'
+}
+
+export class CreateUserDto {
+    @ApiProperty({ type: String, example: 'John Doe' })
+    @IsNotEmpty()
+    @MinLength(2)
+    @MaxLength(50)
+    name: string;
+
+    @ApiProperty({ type: String, example: 'example.email@mail.com'})
+    @IsNotEmpty()
+    @IsEmail()
+    email: string;
+
+    @ApiProperty({ type: Number, example: 25 })
+    @IsNotEmpty()
+    @IsInt()
+    @Min(1)
+    @Max(120)
+    age: number;
+
+    @ApiProperty({ enum: UserRoleEnum, enumName: 'UserRoleEnum', example: UserRoleEnum.STUDENT })
+    @IsOptional()
+    @IsEnum(UserRoleEnum)
+    role?: UserRoleEnum;
+}

@@ -50,7 +50,7 @@ export class TasksController {
   }
 
   @Delete(':id')
-  remove(id: number) {
+  remove(@Param('id', ParseIntPipe) id: number) {
     return this.tasksService.remove(id);
   }
 }
