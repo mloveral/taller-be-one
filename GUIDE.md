@@ -160,10 +160,15 @@ Open each file in this order and read the comments carefully:
 ### Questions to answer before moving on
 
 1. What happens if you send a POST to `/products` with `price: -5`? Why?
+    -> When you send a post request with price -5, it throws an 400 error for bad request. This is because the validations put on place on the dto that only allow for positive numbers in the price field when one wants to create a new product.
 2. What is the role of `ParseIntPipe` in `@Param('id', ParseIntPipe)`?
+    -> It serves 2 purposes: 1) transform input data (in this case the 'id') into an Integer and 2) check if the input is valid to what the program requires
 3. What would happen without `@IsNotEmpty()` on `name`?
+    -> Then there would be no validation to make sure that when a product is created it has a name. The parameter name would be optional in this case.
 4. Why does the service throw `NotFoundException` instead of returning `null`?
+    -> To notify clearly to the client that what happened is that the item was not found and so that it doesn't procede in its execution. Also, because the method doesn't allow to return anything different than a product object.
 5. What is the difference between `@Get()` and `@Get(':id')`?
+    -> The first one performs a `Get` request that doesn't need any parameters, as it's usually the case with `findAll()` methods, and the second one requires a parameter with the name 'id' to work. 
 
 ---
 

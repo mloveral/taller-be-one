@@ -13,18 +13,22 @@
 // Hint: look at products.controller.ts for the full pattern.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
 import { TasksService } from './tasks.service';
-import { CreateTaskDto } from './dto/create-task.dto';
+import { CreateTaskDto, TaskStatus } from './dto/create-task.dto';
 import { UpdateTaskDto } from './dto/update-task.dto';
-import { ApiBody } from '@nestjs/swagger';
+import { ApiBody, ApiQuery } from '@nestjs/swagger';
 
 @Controller('tasks')
 export class TasksController {
   constructor(private readonly tasksService: TasksService) {}
 
   @Get()
-  findAll() {
+  @ApiQuery({ name: 'status', required: false, enum: TaskStatus })
+  findAll(@Query('status') status: string) {
+    if (status) {
+      return this.tasksService.findAllByStatus(status as TaskStatus);
+    }
     return this.tasksService.findAll();
   }
 

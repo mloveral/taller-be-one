@@ -11,24 +11,37 @@
 //   DELETE /users/:id
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
 import { UsersService } from './users.service';
-import { ApiBody } from '@nestjs/swagger';
+import { ApiBody, ApiQuery } from '@nestjs/swagger';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { TasksService } from 'src/tasks/tasks.service';
 
 @Controller('users')
 export class UsersController {
-  constructor(private readonly usersService: UsersService) {}
+  constructor(private readonly usersService: UsersService, private readonly tasksService: TasksService) {}
 
   @Get()
   findAll() {
     return this.usersService.findAll();
   }
 
+  @Get('search')
+  @ApiQuery({ name: 'email', required: true, type: String })
+  findOneByField(@Query('email') email: string) {
+    return this.usersService.findOneByEmail(email);
+  }
+
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.usersService.findOne(id);
+  }
+
+  @Get(':id/tasks')
+  findAllUserTasks(@Param('id', ParseIntPipe) id: number) {
+    const tasks = this.tasksService.findAll();
+    return this.usersService.findAllUserTasks(id, tasks);
   }
   
   @Post()

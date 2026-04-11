@@ -8,9 +8,12 @@
 import { Module } from '@nestjs/common';
 import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
+import { TasksService } from 'src/tasks/tasks.service';
+import { TasksModule } from 'src/tasks/tasks.module';
 
 @Module({
   controllers: [UsersController],
   providers: [UsersService],
+  imports: [TasksModule],
 })
 export class UsersModule {}

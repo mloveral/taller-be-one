@@ -30,6 +30,14 @@ export class TasksService {
     return task;
   }
 
+  findAllByStatus(status: TaskStatus): Task[] {
+    const filteredTasks = this.tasks.filter((t) => t.status === status);
+    if (filteredTasks.length === 0) {
+      throw new NotFoundException(`No tasks found with status '${status}'`);
+    }
+    return filteredTasks;
+  }
+
   create(dto: CreateTaskDto): Task {
     const task: Task = {
       id: this.nextId++,

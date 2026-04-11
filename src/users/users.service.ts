@@ -19,9 +19,10 @@
 //   }
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { Task } from 'src/tasks/tasks.service';
 
 export interface User {
   id: number;
@@ -50,7 +51,22 @@ export class UsersService {
     return user;
   }
 
+  findOneByEmail(email: string): User {
+    const user = this.users.find((u) => u.email === email);
+    if (!user) throw new NotFoundException(`User with email ${email} not found`);
+    return user;
+  }
+
+  findAllUserTasks(id: number, tasks: Task[]): Task[] {
+    const user = this.findOne(id);
+    return tasks.filter(t => t.title.toLowerCase().startsWith(user.name.toLowerCase()));
+  }
+
   create(dto: CreateUserDto): User {
+    if (this.users.find(u => u.email === dto.email)) {
+      throw new ConflictException('Email already registered');
+    }
+
     const user: User = {
       id: this.nextId++,
       name: dto.name,
